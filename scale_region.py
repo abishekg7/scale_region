@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 
-def map_scale_stereo(lam, phi, lam_0, phi_1):
+def map_scale_factor_stereo(lam, phi, lam_0, phi_1):
     from math import sin, cos
     R = 1.0
     k = 2.0 * R / (1.0 + sin(phi_1) * sin(phi)
@@ -11,7 +11,7 @@ def map_scale_stereo(lam, phi, lam_0, phi_1):
 
 def stereo_project(lam, phi, lam_0, phi_1):
     from math import sin, cos
-    k = map_scale_stereo(lam, phi, lam_0, phi_1)
+    k = map_scale_factor_stereo(lam, phi, lam_0, phi_1)
     x = k * cos(phi) * sin(lam - lam_0)
     y = k * (cos(phi_1) * sin(phi)
              - sin(phi_1) * cos(phi) * cos(lam - lam_0))
@@ -58,7 +58,7 @@ def get_map_scale(meshfile, loc, cenlon, cenlat):
 
     mapScale = np.zeros(len(lonLoc))
     for i in range(len(lonLoc)):
-        mapScale[i] = map_scale_stereo(lonLoc[i], latLoc[i], cenlon, cenlat)
+        mapScale[i] = map_scale_factor_stereo(lonLoc[i], latLoc[i], cenlon, cenlat)
 
     return mapScale
 
