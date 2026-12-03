@@ -260,6 +260,8 @@ if __name__ == '__main__':
     print('Recomputing cell coordinates...')
     scale_location(mesh, 'Cell', scalefac, cenlon, cenlat)
 
+    map_scale_new = get_map_scale(mesh, 'Cell', cenlon, cenlat)
+
     print('Recomputing vertex coordinates...')
     scale_location(mesh, 'Vertex', scalefac, cenlon, cenlat)
 
@@ -268,8 +270,6 @@ if __name__ == '__main__':
 
     scale_var(mesh, 'nominalMinDc', scalefac)
 
-
-    map_scale_new = get_map_scale(mesh, 'Cell', cenlon, cenlat)
 
     #
     # Recompute distances and areas after scaling
