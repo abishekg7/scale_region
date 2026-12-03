@@ -11,7 +11,6 @@ def map_scale_stereo(lam, phi, lam_0, phi_1):
 
 def stereo_project(lam, phi, lam_0, phi_1):
     from math import sin, cos
-    R = 1.0
     k = map_scale_stereo(lam, phi, lam_0, phi_1)
     x = k * cos(phi) * sin(lam - lam_0)
     y = k * (cos(phi_1) * sin(phi)
@@ -326,6 +325,7 @@ if __name__ == '__main__':
 
     mesh.variables['dcEdge'][:] = dcEdge_new
     dcEdge = dcEdge_new
+
     #
     # dvEdge
     #
